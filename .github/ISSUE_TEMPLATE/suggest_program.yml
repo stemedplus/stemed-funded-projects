@@ -1,0 +1,33 @@
+name: Suggest a program
+description: A federal program that funds STEM+ teaching, learning, or education research and is missing here.
+title: "Program: "
+labels: [suggestion]
+body:
+  - type: input
+    id: program
+    attributes:
+      label: Program name
+    validations:
+      required: true
+  - type: input
+    id: agency
+    attributes:
+      label: Agency
+      placeholder: NSF, NIH, NASA, NOAA, EPA, USDA, Department of Education, ...
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the program or a recent funding notice
+    validations:
+      required: true
+  - type: input
+    id: listing
+    attributes:
+      label: Assistance listing number (optional)
+      description: The NN.NNN number on SAM.gov or in the funding notice, if you know it.
+  - type: textarea
+    id: why
+    attributes:
+      label: How it relates to STEM+ education

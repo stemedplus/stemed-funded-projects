@@ -1,0 +1,60 @@
+# The programs whose awards STEMEd+ Funded Projects lists, as chosen in the review sheet
+# "STEMEd+ Grants Board: programs to include". One entry per row of that sheet.
+#
+# Each program says where its awards come from:
+#   nsf:          NSF Award Search API. cfda = the assistance listing to fetch; names = a regular
+#                 expression matched against each award's funding program name (fundProgramName).
+#   nih:          NIH RePORTER API. activity = activity codes; opportunities = the program's notice
+#                 numbers (empty: every award with that activity code not claimed by another program).
+#   usaspending:  USAspending.gov award search. listings = assistance listing numbers; keywords =
+#                 optional words the award must contain; award_ids = optional regular expression the
+#                 award number must match (IES numbers carry their competition, as R305A...).
+# stem_only: keep an award only if its title or summary names a STEM+ field.
+# training:  awards are research training or student support, tagged so people can filter them.
+# Nothing here is scraped: all three are official public APIs offered for this use.
+
+since: "2019-10-01"      # awards that started in federal FY2020 or later
+
+programs:
+  - {id: nsf-stem-k12, agency: NSF, name: "STEM K-12", source: nsf, cfda: "47.076", names: "STEM K-?12"}
+  - {id: nsf-drk12, agency: NSF, name: "Discovery Research PreK-12 (DRK-12)", source: nsf, cfda: "47.076", names: "DISCOVERY RESEARCH|DR ?K-?12|DRK-?12"}
+  - {id: nsf-aisl, agency: NSF, name: "Advancing Informal STEM Learning (AISL)", source: nsf, cfda: "47.076", names: "\\bAISL\\b|INFORMAL STEM|INFORMAL SCIENCE"}
+  - {id: nsf-csforall, agency: NSF, name: "Computer Science for All (CSforAll)", source: nsf, cfda: "47.076", names: "CS ?FOR ?ALL|COMPUTER SCI(ENCE)? FOR ALL"}
+  - {id: nsf-itest, agency: NSF, name: "Innovative Technology Experiences for Students and Teachers (ITEST)", source: nsf, cfda: "47.076", names: "\\bITEST\\b"}
+  - {id: nsf-ritel, agency: NSF, name: "Research on Innovative Technologies for Enhanced Learning (RITEL)", source: nsf, cfda: "47.076", names: "RITEL|ENHANCED LEARNING"}
+  - {id: nsf-iuse, agency: NSF, name: "Improving Undergraduate STEM Education (IUSE: EDU)", source: nsf, cfda: "47.076", names: "\\bIUSE\\b(?!.*PFE)"}
+  - {id: nsf-ecr, agency: NSF, name: "EDU Core Research (ECR)", source: nsf, cfda: "47.076", names: "\\bECR\\b|CORE RESEARCH"}
+  - {id: nsf-noyce, agency: NSF, name: "Robert Noyce Teacher Scholarship Program", source: nsf, cfda: "47.076", names: "NOYCE"}
+  - {id: nsf-ate, agency: NSF, name: "Advanced Technological Education (ATE)", source: nsf, cfda: "47.076", names: "ADVANCED TECH|\\bATE\\b"}
+  - {id: nsf-sstem, agency: NSF, name: "Scholarships in STEM (S-STEM)", source: nsf, cfda: "47.076", names: "S-STEM|SCHLR SCI TECH|SCHOLARSHIPS IN SCIENCE", training: true}
+  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|HBCU|TCUP|TRIBAL COLLEGE|CREST|CTRS OF RSCH EXCEL", training: true}
+  - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
+  - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: "47.041,47.070", names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
+  - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", names: "CAREER"}
+
+  - {id: nih-sepa, agency: NIH, name: "Science Education Partnership Award (SEPA)", source: nih, activity: [R25], opportunities: [PAR-27-077, PAR-23-137, PAR-20-153, PAR-17-339, PAR-14-228]}
+  - {id: nih-r25, agency: NIH, name: "Other R25 research education awards", source: nih, activity: [R25], opportunities: [], training: true}
+
+  - {id: nasa-space-grant, agency: NASA, name: "Space Grant", source: usaspending, listings: ["43.008"], match: "SPACE GRANT"}
+  - {id: nasa-next-gen-stem, agency: NASA, name: "Next Gen STEM", source: usaspending, listings: ["43.008"], match: "NEXT ?GEN"}
+  - {id: nasa-murep, agency: NASA, name: "Minority University Research and Education Project (MUREP)", source: usaspending, listings: ["43.008"], match: "MUREP|MINORITY UNIVERSITY RESEARCH"}
+  - {id: nasa-sciact, agency: NASA, name: "Science Activation (SciAct)", source: usaspending, listings: ["43.001"], keywords: ["Science Activation"]}
+
+  - {id: noaa-bwet, agency: NOAA, name: "Bay Watershed Education and Training (B-WET)", source: usaspending, listings: ["11.008", "11.429", "11.457"], match: "B-?WET|WATERSHED EDUCATION|MEANINGFUL WATERSHED"}
+  - {id: noaa-elp, agency: NOAA, name: "Environmental Literacy Program", source: usaspending, listings: ["11.008"], match: "ENVIRONMENTAL LITERACY|\\bELP\\b|RESILIEN"}
+  - {id: noaa-pcl, agency: NOAA, name: "Partnerships for Collaborative Learning", source: usaspending, listings: ["11.008"], match: "COLLABORATIVE LEARNING"}
+
+  - {id: epa-ee-grants, agency: EPA, name: "Environmental Education Grants", source: usaspending, listings: ["66.951"]}
+  - {id: epa-neetp, agency: EPA, name: "National Environmental Education and Training Program", source: usaspending, listings: ["66.950"]}
+
+  - {id: usda-hec, agency: "USDA (NIFA)", name: "Higher Education Challenge (HEC)", source: usaspending, listings: ["10.217"]}
+  - {id: usda-speca, agency: "USDA (NIFA)", name: "Secondary, Two-Year Postsecondary, and Agriculture in the K-12 Classroom (SPECA)", source: usaspending, listings: ["10.226"]}
+  - {id: usda-hsi, agency: "USDA (NIFA)", name: "Hispanic-Serving Institutions Education Grants", source: usaspending, listings: ["10.223"], check: "Assistance listing number not confirmed: check that awards appear."}
+  - {id: usda-deg, agency: "USDA (NIFA)", name: "Distance Education Grants for Insular Areas", source: usaspending, listings: ["10.322"]}
+
+  - {id: ies-ncer-research, agency: "ED (IES)", name: "Education Research Grants (NCER)", source: usaspending, listings: ["84.305"], award_ids: "R305A", stem_only: true}
+  - {id: ies-ncser-research, agency: "ED (IES)", name: "Special Education Research Grants (NCSER)", source: usaspending, listings: ["84.324"], award_ids: "R324A", stem_only: true}
+  - {id: ies-training, agency: "ED (IES)", name: "Research Training Programs (NCER and NCSER)", source: usaspending, listings: ["84.305", "84.324"], award_ids: "R305B|R324B", training: true}
+  - {id: ies-seedlings, agency: "ED (IES)", name: "From Seedlings to Scale (NCER)", source: usaspending, listings: ["84.305"], award_ids: "R305J"}
+  - {id: ies-centers, agency: "ED (IES)", name: "Education Research and Development Centers", source: usaspending, listings: ["84.305", "84.324"], award_ids: "R305C|R324C"}
+  - {id: ed-eir, agency: ED, name: "Education Innovation and Research (EIR)", source: usaspending, listings: ["84.411"], stem_only: true}

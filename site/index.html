@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEMEd+ Funded Projects</title>
+<meta name="description" content="Federally funded STEM+ education projects from NSF, NIH, NASA, NOAA, EPA, USDA, and the Department of Education, from official public award data.">
+<link rel="alternate" type="application/rss+xml" title="Newly listed awards" href="feeds/new.xml">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f7f8fa; --card:#fff; --accent:#1f5f8b; --soft:#e6f0f7; --softline:#c9dcea;
+          --soon:#a3261b; --soonbg:#fdecea; --mid:#7a4f00; --midbg:#fdf3dc; --ok:#1f6b3a; --okbg:#e7f4ec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .stemedplus { display: inline-block; margin: 0 0 8px; } .stemedplus img { display: block; height: 48px; width: auto; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  header .wrap { padding-top: 26px; padding-bottom: 20px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); max-width: 72ch; }
+  .roles { margin-top: 16px; }
+  .roles .lbl { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .roles .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .role { font: inherit; font-weight: 600; font-size: .9rem; padding: 6px 14px; min-height: 40px; border-radius: 999px; border: 1px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+  .role[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .role:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .links .act { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 12px; border-radius: 6px; background: #fff; border: 1.5px solid var(--sp-rust, #993319); color: var(--sp-rust, #993319); font-size: .88rem; font-weight: 600; text-decoration: none; }
+  .links .act:hover { background: #f8ece8; text-decoration: none; }
+  .links .act.solid { background: var(--sp-rust, #993319); color: #fff; }
+  .links .act.solid:hover { background: var(--sp-rust, #993319); filter: brightness(1.12); }
+  .links .act:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  a { color: var(--accent); }
+  .soon { background: var(--soft); border-bottom: 1px solid var(--softline); }
+  .soon .wrap { padding-top: 18px; padding-bottom: 18px; }
+  .soon h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .strip .c { background: var(--card); border: 1px solid var(--softline); border-radius: 8px; padding: 10px 12px; font-size: .92rem; }
+  .strip .c a { font-weight: 600; text-decoration: none; } .strip .c a:hover { text-decoration: underline; }
+  .strip .c .m { color: var(--muted); font-size: .82rem; margin-top: 3px; }
+  .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 8px; }
+  .controls .search { grid-column: span 2; }
+  label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 9px 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 6px 0 12px; }
+  #count { color: var(--muted); font-size: .9rem; margin: 0; }
+  .bar .r { display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+  .bar .r select { width: auto; padding: 5px 8px; }
+  button.link { font: inherit; font-size: .9rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+  ol#list { list-style: none; margin: 0; padding: 0; }
+  ol#list li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; }
+  .t { font-weight: 600; font-size: 1.04rem; text-decoration: none; } .t:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  .due { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: #eef0f3; }
+  .due.soon { background: var(--soonbg); color: var(--soon); } .due.mid { background: var(--midbg); color: var(--mid); } .due.ok { background: var(--okbg); color: var(--ok); }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .sum { margin: 8px 0 0; font-size: .94rem; }
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0 0; font-size: .9rem; }
+  dl.facts dt { color: var(--muted); font-weight: 600; } dl.facts dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .tag { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #eef0f3; color: var(--ink); font-weight: 600; }
+  .tag.st { background: var(--soft); color: var(--accent); }
+  .tag.k { background: #fff; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+  .acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .88rem; }
+  .acts a, .acts button { color: var(--accent); }
+  .acts button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  .more { text-align: center; margin: 14px 0 30px; }
+  .more button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+  .empty { padding: 26px; text-align: center; color: var(--muted); }
+  .disclaimer { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+  .warn { font-size: .85rem; color: #8a5a00; margin: 0 0 8px; }
+  footer { background: var(--card); border-top: 1px solid var(--line); padding: 20px 0 30px; font-size: .9rem; color: var(--muted); }
+  footer h2 { font-size: 1rem; color: var(--ink); margin: 18px 0 6px; } footer h2:first-child { margin-top: 0; }
+  footer ul { margin: 6px 0 12px; padding-left: 18px; }
+  footer details { margin: 0 0 12px; } footer summary { cursor: pointer; color: var(--accent); }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: .85em; word-break: break-all; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 860px) { .controls { grid-template-columns: 1fr 1fr; } .controls .search { grid-column: 1 / -1; } }
+  .join { background: #e6f0f7; border: 1px solid #c9dcea; border-radius: 8px; padding: 10px 14px; font-size: .93rem; color: #1d2433; }
+  .join p { margin: 4px 0; }
+  .join-top { margin: 14px 0 0; }
+  .join-bottom { margin: 0 0 16px; }
+  .tag.open { background: var(--okbg); color: var(--ok); }
+  .tag.kind { background: #fdf3dc; color: #6b4600; }
+  .tm { margin: 8px 0 0; padding-left: 18px; font-size: .9rem; } .tm li { margin: 2px 0; }
+  .phet { margin-top: 8px; font-size: .9rem; } .phet a { margin-right: 10px; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 0 0 14px; font-size: .93rem; }
+  .rule summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  .rule ol { margin: 8px 0 4px; padding-left: 20px; } .rule li { margin: 4px 0; }
+
+  .controls { grid-template-columns: repeat(4, 1fr); }
+  .amt { font-weight: 700; }
+  .tag.act { background: var(--okbg); color: var(--ok); }
+  .tag.end { background: #eef0f3; color: var(--muted); }
+  .tag.ag { background: #fdf3dc; color: #6b4600; }
+</style>
+<link rel="stylesheet" href="stemedplus-theme.css">
+</head>
+<body>
+<div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li><a href="https://stemedplus.github.io/stemed-start-here/">Why STEMEd+?</a></li><li class="sp-has sp-has-mega sp-here"><button type="button" class="sp-label" aria-haspopup="true">Find</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega"><div class="sp-group"><p class="sp-head">Careers &amp; Learning</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/">Jobs</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/">Professional Development</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html">Where to Publish</a></li></ul></div><div class="sp-group"><p class="sp-head">Research &amp; Funding</p><ul><li><a href="https://stemedplus.github.io/stemed-funding/">Funding</a></li><li><a href="https://stemedplus.github.io/stemed-awards/">Awards</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">Digest</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">Deadlines</a></li></ul></div><div class="sp-group"><p class="sp-head">People &amp; Communities</p><ul><li><a href="https://stemedplus.github.io/stemed-collaborators/">Find Collaborators</a></li><li><a href="https://stemedplus.org/stemed-groups/">Groups to Join</a></li><li><a href="https://stemedplus.org/sites/">Sites to Explore</a></li><li><a href="https://stemedplus.profile.hcommons.org/members/">Members</a></li></ul></div><div class="sp-group"><p class="sp-head">Library</p><ul><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Build</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-one"><div class="sp-group"><p class="sp-head">For You &amp; Your Team</p><ul><li><a href="https://stemedplus.profile.hcommons.org/edit-profile/">Set Up Your Profile</a></li><li><a href="https://stemedplus.org/stemed-groups/create/step/group-details/">Create a Group</a></li><li><a href="https://stemedplus.org/sites/create/">Create a Site</a></li><li><a href="https://stemedplus.org/contact-us/">Request a Collection</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Share</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small"><div class="sp-group"><p class="sp-head">Your Work</p><ul><li><a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a Work to the Library</a></li><li><a href="https://works.hcommons.org/collections/stemedplus-data/?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Data</a></li></ul></div><div class="sp-group"><p class="sp-head">Opportunities</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/#add">Post a Job</a></li><li><a href="https://stemedplus.github.io/stemed-funding/#add">Share a Funding Opportunity</a></li><li><a href="https://github.com/stemedplus/stemed-awards/issues/new?template=suggest_award.yml">Suggest an Award</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/#add">Add a Conference</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/#add">Add a Professional Development Program</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/#add">Add a Graduate Program</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html#add">Suggest a Journal</a></li></ul></div></div></li><li class="sp-has"><a href="https://stemedplus.org/about/">About</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-three"><div class="sp-group"><p class="sp-head">Who We Are</p><ul><li><a href="https://stemedplus.org/about/">About STEMEd+</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://stemedplus.org/learn-more/">Governance</a></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Get Help</p><ul><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">FAQ</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Policies</p><ul><li><a href="https://about.hcommons.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://about.hcommons.org/privacy-statement/" target="_blank" rel="noopener">Privacy Statement<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://about.hcommons.org/guidelines-for-use/" target="_blank" rel="noopener">Guidelines for Use<span class="sp-sr"> (opens in a new tab)</span></a></li></ul></div></div></li><li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
+<div class="sp-notice" role="note" style="background:#fff7dc;border-bottom:1px solid #e8d9a0;color:#33301f;font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><div style="max-width:1100px;margin:0 auto;padding:10px 20px"><strong>We are always adding resources with community help.</strong> We do not scrape the web; instead, we use public RSS feeds and APIs, or request permission where public feeds do not exist. Thank you for your contributions! <a href="https://github.com/stemedplus/stemed-funded-projects/issues/new?template=suggest_program.yml" style="color:#014704;font-weight:600">Suggest a program</a> or <a href="https://stemedplus.org/contact-us/">use our contact form</a>.</div></div>
+<header>
+  <div class="wrap">
+    <div class="sp-board-title" style="display:flex;align-items:center;gap:16px"><img class="sp-board-icon" src="https://stemedplus.github.io/stemed-start-here/home/funding.png" alt="" width="56" height="56" style="width:56px;height:56px;flex:none;border-radius:12px"><h1 id="title">STEMEd+ Funded Projects</h1></div>
+    <p id="tagline"></p>
+    <div class="roles" role="group" aria-labelledby="roles-l">
+      <span class="lbl" id="roles-l">Show projects from</span>
+      <div class="row">
+        <button type="button" class="role" data-set='{"agency":""}'>Every agency</button>
+        <button type="button" class="role" data-set='{"agency":"NSF"}'>NSF</button>
+        <button type="button" class="role" data-set='{"agency":"NIH"}'>NIH</button>
+        <button type="button" class="role" data-set='{"agency":"NASA"}'>NASA</button>
+        <button type="button" class="role" data-set='{"agency":"NOAA"}'>NOAA</button>
+        <button type="button" class="role" data-set='{"agency":"EPA"}'>EPA</button>
+        <button type="button" class="role" data-set='{"agency":"USDA (NIFA)"}'>USDA</button>
+        <button type="button" class="role" data-set='{"agency":"ED"}'>Education (ED and IES)</button>
+      </div>
+    </div>
+    <div class="links">
+      <a class="act solid" href="#included">What we include</a>
+      <a class="act" href="feeds/new.xml">New awards (RSS)</a>
+      <a class="act" href="https://stemedplus.github.io/stemed-funding/">Open calls: STEMEd+ Funding</a>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="join join-top" role="note"><p><strong>STEMEd+ Funded Projects is part of STEMEd+ Commons</strong>, which brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. Join to set up your profile, add papers, posters, slides, and other work to the <a href="https://works.hcommons.org/collections/stemedplus/" target="_blank" rel="noopener noreferrer">STEMEd+ Library<span class="vh"> (opens in a new tab)</span></a> with a DOI, share datasets in <a href="https://works.hcommons.org/collections/stemedplus-data/" target="_blank" rel="noopener noreferrer">STEMEd+ Data<span class="vh"> (opens in a new tab)</span></a>, and connect with teachers and researchers across fields. You can sign in through your institution, ORCID, or another provider.</p><p><a href="https://stemedplus.org/" target="_blank" rel="noopener noreferrer">Visit STEMEd+ Commons<span class="vh"> (opens in a new tab)</span></a> · <a href="https://stemedplus.org/join-stemed/" target="_blank" rel="noopener noreferrer">Join STEMEd+<span class="vh"> (opens in a new tab)</span></a></p></div></div>
+<main class="wrap">
+  <div class="controls" role="search">
+    <div class="search"><label for="q">Search</label><input id="q" type="search" placeholder="Title, investigator, institution, or topic" autocomplete="off"></div>
+    <div><label for="agency">Agency</label><select id="agency"><option value="">All</option></select></div>
+    <div><label for="program">Program</label><select id="program"><option value="">All</option></select></div>
+    <div><label for="discipline">Discipline</label><select id="discipline"><option value="">All</option></select></div>
+    <div><label for="topic">Topic</label><select id="topic"><option value="">All</option></select></div>
+    <div><label for="status">Status</label><select id="status"><option value="Active">Active</option><option value="Ended">Ended</option><option value="">Active or ended</option></select></div>
+    <div><label for="state">State</label><select id="state"><option value="">All</option></select></div>
+    <div><label for="year">Started</label><select id="year"><option value="">Any year</option></select></div>
+    <div><label for="training">Kind of award</label><select id="training"><option value="">All</option><option value="no">Research and development</option><option value="yes">Training and student support</option></select></div>
+  </div>
+  <div class="bar">
+    <p id="count" aria-live="polite"></p>
+    <div class="r">
+      <label for="sort" style="margin:0">Sort</label>
+      <select id="sort"><option value="new">Newest start</option><option value="amount">Largest award</option><option value="title">Title</option></select>
+      <button type="button" class="link" id="share">Copy link to this view</button>
+    </div>
+  </div>
+  <p class="disclaimer">Award details come from each agency's public data and can lag by weeks. Follow the link to the agency's own record before citing an award.</p>
+  <ol id="list"></ol>
+  <div class="more"><button id="more" type="button" hidden>Show more</button></div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2 id="included">What we include</h2>
+    <p><span id="curcount"></span> awards that started on or after <span id="since"></span>, from these federal programs that fund STEM+ teaching, learning, and education research:</p>
+    <ul id="programs"></ul>
+    <p>We do not scrape the web. Every award comes from an official public API offered for this use: <a href="https://resources.research.gov/common/webapi/awardapisearch-v1.htm">NSF's Award Search API</a>, the <a href="https://api.reporter.nih.gov/">NIH RePORTER API</a>, and the <a href="https://api.usaspending.gov/">USAspending.gov API</a> for NASA, NOAA, EPA, USDA, and the Department of Education. The list updates once a day. Disciplines and topics are tagged from each award's title and summary with the same categories as every STEMEd+ board, so some tags will be missing or loose. Awards from Department of Education programs are kept only when they name a STEM+ field.</p>
+    <p>Looking for open calls to apply to? See <a href="https://stemedplus.github.io/stemed-funding/">STEMEd+ Funding</a>.</p>
+    <h2 id="add">Suggest a program or report a correction</h2>
+    <p>Know a federal program that funds STEM+ education and is missing here? <a href="https://github.com/stemedplus/stemed-funded-projects/issues/new?template=suggest_program.yml">Suggest a program</a> on GitHub, or use our <a href="https://stemedplus.org/contact-us/">contact form</a>. Corrections to an award itself go to the agency that made it; we show its data as published.</p>
+    <h2>RSS</h2>
+    <p><a href="feeds/new.xml">Newly listed awards</a>, for feed readers.</p>
+    <div class="join join-bottom" role="note"><p><strong>STEMEd+ Funded Projects is part of STEMEd+ Commons</strong>, which brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. Join to set up your profile, add papers, posters, slides, and other work to the <a href="https://works.hcommons.org/collections/stemedplus/" target="_blank" rel="noopener noreferrer">STEMEd+ Library<span class="vh"> (opens in a new tab)</span></a> with a DOI, share datasets in <a href="https://works.hcommons.org/collections/stemedplus-data/" target="_blank" rel="noopener noreferrer">STEMEd+ Data<span class="vh"> (opens in a new tab)</span></a>, and connect with teachers and researchers across fields. You can sign in through your institution, ORCID, or another provider.</p><p><a href="https://stemedplus.org/" target="_blank" rel="noopener noreferrer">Visit STEMEd+ Commons<span class="vh"> (opens in a new tab)</span></a> · <a href="https://stemedplus.org/join-stemed/" target="_blank" rel="noopener noreferrer">Join STEMEd+<span class="vh"> (opens in a new tab)</span></a></p></div>
+    <h2><a id="morehead" href="https://stemedplus.hcommons.org/">More from STEMEd+ Commons</a></h2>
+    <ul id="related"></ul>
+    <details id="reviewbox" hidden><summary id="reviewsum">For maintainers</summary><ul id="reviewlist"></ul><p id="unmatched"></p></details>
+    <p><a id="repo" href="#">About this site</a> · <span id="updated"></span></p>
+  </div>
+</footer>
+<script src="projects.js"></script>
+<footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div></footer>
+</body>
+</html>
