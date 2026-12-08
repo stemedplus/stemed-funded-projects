@@ -90,6 +90,7 @@
 
   .controls { grid-template-columns: repeat(4, 1fr); }
   .amt { font-weight: 700; }
+  ol#list li .sum.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 10px; }
   .tag.act { background: var(--okbg); color: var(--ok); }
   .tag.end { background: #eef0f3; color: var(--muted); }
   .tag.ag { background: #fdf3dc; color: #6b4600; }
@@ -131,7 +132,7 @@
     <div><label for="program">Program</label><select id="program"><option value="">All</option></select></div>
     <div><label for="discipline">Discipline</label><select id="discipline"><option value="">All</option></select></div>
     <div><label for="topic">Topic</label><select id="topic"><option value="">All</option></select></div>
-    <div><label for="status">Status</label><select id="status"><option value="Active">Active</option><option value="Ended">Ended</option><option value="">Active or ended</option></select></div>
+    <div><label for="status">Status</label><select id="status"><option value="">Active or ended</option><option value="Active">Active</option><option value="Ended">Ended</option></select></div>
     <div><label for="state">State</label><select id="state"><option value="">All</option></select></div>
     <div><label for="year">Started</label><select id="year"><option value="">Any year</option></select></div>
     <div><label for="training">Kind of award</label><select id="training"><option value="">All</option><option value="no">Research and development</option><option value="yes">Training and student support</option></select></div>
@@ -151,7 +152,7 @@
 <footer>
   <div class="wrap">
     <h2 id="included">What we include</h2>
-    <p><span id="curcount"></span> awards that started on or after <span id="since"></span>, from these federal programs that fund STEM+ teaching, learning, and education research:</p>
+    <p><span id="curcount"></span> awards that started on or after <span id="since"></span>, from these federal programs that fund STEM+ teaching, learning, education research, and research training. For NSF this includes every award from the Directorate for STEM Education, and education and training programs in every other NSF directorate:</p>
     <ul id="programs"></ul>
     <p>We do not scrape the web. Every award comes from an official public API offered for this use: <a href="https://resources.research.gov/common/webapi/awardapisearch-v1.htm">NSF's Award Search API</a>, the <a href="https://api.reporter.nih.gov/">NIH RePORTER API</a>, and the <a href="https://api.usaspending.gov/">USAspending.gov API</a> for NASA, NOAA, EPA, USDA, and the Department of Education. The list updates once a day. Disciplines and topics are tagged from each award's title and summary with the same categories as every STEMEd+ board, so some tags will be missing or loose. Awards from Department of Education programs are kept only when they name a STEM+ field.</p>
     <p>Looking for open calls to apply to? See <a href="https://stemedplus.github.io/stemed-funding/">STEMEd+ Funding</a>.</p>

@@ -78,17 +78,30 @@ def record(*, id: str, agency: str, title: str, url: str, institution: str = "",
             "amount": _amount(amount), "summary": _summary(summary), "funder_program": funder_program or ""}
 
 
+def fiscal_year(iso: str) -> int:
+    """Federal fiscal year of a 'YYYY-MM-DD' date (FY2025 = Oct 2024 to Sep 2025)."""
+    d = dt.date.fromisoformat(iso[:10])
+    return d.year + (1 if d.month >= 10 else 0)
+
+
 def fiscal_years(since: str, today: dt.date) -> List[tuple]:
-    """[(start 'MM/DD/YYYY', end 'MM/DD/YYYY'), ...] one per federal fiscal year since `since`."""
+    """[(fy, start 'MM/DD/YYYY', end 'MM/DD/YYYY'), ...] one per federal fiscal year since `since`."""
     first = dt.date.fromisoformat(since)
-    year = first.year + (1 if first.month >= 10 else 0)
-    last = today.year + (1 if today.month >= 10 else 0)
     out = []
-    for fy in range(year, last + 1):
-        a, b = dt.date(fy - 1, 10, 1), dt.date(fy, 9, 30)
-        a = max(a, first)
-        out.append((a.strftime("%m/%d/%Y"), b.strftime("%m/%d/%Y")))
+    for fy in range(fiscal_year(since), fiscal_year(today.isoformat()) + 1):
+        a, b = max(dt.date(fy - 1, 10, 1), first), dt.date(fy, 9, 30)
+        out.append((fy, a.strftime("%m/%d/%Y"), b.strftime("%m/%d/%Y")))
     return out
+
+
+def halves(start: str, end: str) -> List[tuple]:
+    """A fiscal-year window split in two, so no single query runs past the API's result limit."""
+    a = dt.datetime.strptime(start, "%m/%d/%Y").date()
+    b = dt.datetime.strptime(end, "%m/%d/%Y").date()
+    mid = dt.date(b.year, 3, 31)
+    if not a < mid < b:
+        return [(start, end)]
+    return [(start, mid.strftime("%m/%d/%Y")), ((mid + dt.timedelta(days=1)).strftime("%m/%d/%Y"), end)]
 
 
 # ---------- NSF ----------
@@ -97,30 +110,38 @@ NSF_FIELDS = ("id,title,awardeeName,awardeeStateCode,piFirstName,piLastName,coPD
               "estimatedTotalAmt,fundsObligatedAmt,abstractText,fundProgramName,cfdaNumber")
 
 
-def nsf_awards(cfda: str, since: str, today: dt.date, opener: Opener = urlopen, pause: float = 0.25) -> List[dict]:
-    """Every NSF award under one assistance listing that started since `since`, one fiscal year at a time."""
+def _co_pis(value) -> List[str]:
+    """NSF lists co-PIs as 'First Last ~000000'."""
+    if isinstance(value, str):
+        value = [value]
+    return [re.sub(r"\s*~\s*\d+\s*$", "", v) for v in (value or [])]
+
+
+def nsf_awards(cfda: str, windows: List[tuple], opener: Opener = urlopen, pause: float = 0.1) -> List[dict]:
+    """Every NSF award under one assistance listing that started inside each (start, end) window."""
     out = []
-    for a, b in fiscal_years(since, today):
+    for a, b in windows:
         offset = 1
         while True:
             q = {"cfdaNumber": cfda, "startDateStart": a, "startDateEnd": b, "printFields": NSF_FIELDS,
                  "rpp": 25, "offset": offset}
             data = _get_json(f"{NSF_API}?{urlencode(q)}", opener)
             resp = data.get("response") or {}
-            if resp.get("serviceNotification"):
-                notes = resp["serviceNotification"]
-                if any(n.get("notificationType") == "ERROR" for n in notes):
-                    raise SourceError(f"NSF {cfda}: {notes}")
+            notes = resp.get("serviceNotification") or []
+            if any(n.get("notificationType") == "ERROR" for n in notes):
+                raise SourceError(f"NSF {cfda}: {notes}")
             awards = resp.get("award") or []
             for a_ in awards:
-                pis = [f"{a_.get('piFirstName', '')} {a_.get('piLastName', '')}"]
-                out.append(record(
+                pis = [f"{a_.get('piFirstName', '')} {a_.get('piLastName', '')}"] + _co_pis(a_.get("coPDPI"))
+                r = record(
                     id=f"nsf:{a_['id']}", agency="NSF", title=a_.get("title", ""),
                     url=f"https://www.nsf.gov/awardsearch/show-award/?AWD_ID={a_['id']}",
                     institution=a_.get("awardeeName", ""), state=a_.get("awardeeStateCode", ""), pis=pis,
                     start=a_.get("startDate"), end=a_.get("expDate"),
                     amount=a_.get("estimatedTotalAmt") or a_.get("fundsObligatedAmt"),
-                    summary=a_.get("abstractText", ""), funder_program=a_.get("fundProgramName", "")))
+                    summary=a_.get("abstractText", ""), funder_program=a_.get("fundProgramName", ""))
+                r["listing"] = cfda
+                out.append(r)
             if len(awards) < 25:
                 break
             offset += 25

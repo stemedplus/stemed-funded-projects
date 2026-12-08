@@ -33,7 +33,6 @@
     var li = document.createElement('li');
     li.appendChild(link(i.url, i.title || i.id, 't'));
     li.appendChild(node('div', 'meta', uniq([i.institution, i.state]).join(', ')));
-    if (i.summary) li.appendChild(node('p', 'sum', i.summary));
     var dl = node('dl', 'facts');
     function fact(term, val, cls) { if (!val) return; dl.appendChild(node('dt', '', term)); dl.appendChild(node('dd', cls, val)); }
     fact('Program', i.agency + ' · ' + i.program);
@@ -49,6 +48,7 @@
     i.disciplines.forEach(function (x) { tags.appendChild(node('span', 'tag', x)); });
     i.topics.forEach(function (x) { if (state.topics[x]) tags.appendChild(node('span', 'tag k', state.topics[x])); });
     li.appendChild(tags);
+    if (i.summary) { var sm = node('p', 'sum one', i.summary); sm.title = i.summary; li.appendChild(sm); }
     var acts = node('div', 'acts');
     acts.appendChild(link(i.url, 'See the official award record'));
     li.appendChild(acts);
@@ -126,7 +126,7 @@
     var un = Object.keys(d.unmatched_nsf_programs || {});
     if (un.length) {
       el('reviewbox').hidden = false;
-      el('unmatched').textContent = 'NSF STEM education awards from programs not on this list: ' +
+      el('unmatched').textContent = 'NSF program names caught only by a catch-all (candidates for a program of their own): ' +
         un.map(function (k) { return k + ' (' + d.unmatched_nsf_programs[k] + ')'; }).join('; ');
     }
     el('updated').textContent = 'Updated ' + pretty(d.generated.slice(0, 10)) + '.';

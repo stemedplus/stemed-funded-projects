@@ -1,9 +1,13 @@
 # The programs whose awards STEMEd+ Funded Projects lists: the 36 rows of the review sheet
-# "STEMEd+ Grants Board: programs to include", plus 8 NSF programs added after the first build.
+# "STEMEd+ Grants Board: programs to include", plus NSF programs added after the first build,
+# and two catch-alls: everything else in NSF's Directorate for STEM Education, and education and
+# training programs in every other NSF directorate.
 #
 # Each program says where its awards come from:
-#   nsf:          NSF Award Search API. cfda = the assistance listing to fetch; names = a regular
-#                 expression matched against each award's funding program name (fundProgramName).
+#   nsf:          NSF Award Search API. cfda = the assistance listings it applies to (all, others, or a
+#                 list); names = a regular expression matched against each award's funding program name
+#                 (fundProgramName). The first program in this file that matches an award gets it, so
+#                 catch_all programs come last; the names they catch are listed for maintainers.
 #   nih:          NIH RePORTER API. activity = activity codes; opportunities = the program's notice
 #                 numbers (empty: every award with that activity code not claimed by another program).
 #   usaspending:  USAspending.gov award search. listings = assistance listing numbers; keywords =
@@ -15,32 +19,39 @@
 # training:  awards are research training or student support, tagged so people can filter them.
 # Nothing here is scraped: all three are official public APIs offered for this use.
 
-since: "2019-10-01"      # awards that started in federal FY2020 or later
+since: "2015-01-01"      # awards that started in 2015 or later
+
+# Every NSF assistance listing (one per directorate or office). cfda: all = every one of them;
+# cfda: others = every one but 47.076 (the Directorate for STEM Education).
+nsf_listings: ["47.041", "47.049", "47.050", "47.070", "47.074", "47.075", "47.076", "47.078", "47.079", "47.083", "47.084"]
 
 programs:
-  - {id: nsf-stem-k12, agency: NSF, name: "STEM K-12", source: nsf, cfda: "47.076", names: "STEM K-?12"}
-  - {id: nsf-drk12, agency: NSF, name: "Discovery Research PreK-12 (DRK-12)", source: nsf, cfda: "47.076", names: "DISCOVERY RESEARCH|DR ?K-?12|DRK-?12"}
-  - {id: nsf-aisl, agency: NSF, name: "Advancing Informal STEM Learning (AISL)", source: nsf, cfda: "47.076", names: "\\bAISL\\b|INFORMAL STEM|INFORMAL SCIENCE"}
-  - {id: nsf-csforall, agency: NSF, name: "Computer Science for All (CSforAll)", source: nsf, cfda: "47.076", names: "CS ?FOR ?ALL|COMPUTER SCI(ENCE)? FOR ALL"}
-  - {id: nsf-itest, agency: NSF, name: "Innovative Technology Experiences for Students and Teachers (ITEST)", source: nsf, cfda: "47.076", names: "\\bITEST\\b"}
-  - {id: nsf-ritel, agency: NSF, name: "Research on Innovative Technologies for Enhanced Learning (RITEL)", source: nsf, cfda: "47.076", names: "RITEL|ENHANCED LEARNING|CYBERLEARN"}
-  - {id: nsf-iuse, agency: NSF, name: "Improving Undergraduate STEM Education (IUSE: EDU)", source: nsf, cfda: "47.076", names: "\\bIUSE\\b(?!.*PFE)"}
-  - {id: nsf-ecr, agency: NSF, name: "EDU Core Research (ECR)", source: nsf, cfda: "47.076", names: "\\bECR\\b|CORE RESEARCH"}
-  - {id: nsf-noyce, agency: NSF, name: "Robert Noyce Teacher Scholarship Program", source: nsf, cfda: "47.076", names: "NOYCE"}
-  - {id: nsf-ate, agency: NSF, name: "Advanced Technological Education (ATE)", source: nsf, cfda: "47.076", names: "ADVANCED TECH|\\bATE\\b"}
-  - {id: nsf-sstem, agency: NSF, name: "Scholarships in STEM (S-STEM)", source: nsf, cfda: "47.076", names: "S-STEM|SCHLR SCI TECH|SCHOLARSHIPS IN SCIENCE", training: true}
-  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|ALLIANCES-MINORITY|HBCU|HIST(ORICALLY)? BLACK|TCUP|TRIBAL COLL|CREST|RESEARCH EXCELLENCE|RSCH EXCELL|CTRS OF RSCH EXCEL", training: true}
-  - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041,47.076", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|ENGED|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
-  - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: "47.041,47.070", names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
+  - {id: nsf-stem-k12, agency: NSF, name: "STEM K-12", source: nsf, cfda: all, names: "STEM K-?12"}
+  - {id: nsf-drk12, agency: NSF, name: "Discovery Research PreK-12 (DRK-12)", source: nsf, cfda: all, names: "DISCOVERY RESEARCH|DR ?K-?12|DRK-?12"}
+  - {id: nsf-aisl, agency: NSF, name: "Advancing Informal STEM Learning (AISL)", source: nsf, cfda: all, names: "\\bAISL\\b|INFORMAL STEM|INFORMAL SCIENCE"}
+  - {id: nsf-csforall, agency: NSF, name: "Computer Science for All (CSforAll)", source: nsf, cfda: all, names: "CS ?FOR ?ALL|COMPUTER SCI(ENCE)? FOR ALL"}
+  - {id: nsf-itest, agency: NSF, name: "Innovative Technology Experiences for Students and Teachers (ITEST)", source: nsf, cfda: all, names: "\\bITEST\\b"}
+  - {id: nsf-ritel, agency: NSF, name: "Research on Innovative Technologies for Enhanced Learning (RITEL)", source: nsf, cfda: all, names: "RITEL|ENHANCED LEARNING|CYBERLEARN"}
+  - {id: nsf-iuse, agency: NSF, name: "Improving Undergraduate STEM Education (IUSE: EDU)", source: nsf, cfda: all, names: "\\bIUSE\\b(?!.*PFE)"}
+  - {id: nsf-ecr, agency: NSF, name: "EDU Core Research (ECR)", source: nsf, cfda: all, names: "ECR-|\\bECR\\b|EDU CORE|EHR CORE"}
+  - {id: nsf-noyce, agency: NSF, name: "Robert Noyce Teacher Scholarship Program", source: nsf, cfda: all, names: "NOYCE"}
+  - {id: nsf-ate, agency: NSF, name: "Advanced Technological Education (ATE)", source: nsf, cfda: all, names: "ADVANCED TECH(NOLOGICAL)? ED|\\bATE\\b"}
+  - {id: nsf-sstem, agency: NSF, name: "Scholarships in STEM (S-STEM)", source: nsf, cfda: all, names: "S-STEM|SCHLR SCI TECH|SCHOLARSHIPS IN SCIENCE", training: true}
+  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: all, names: "LSAMP|LOUIS STOKES|ALLIANCES-MINORITY|HBCU|HIST(ORICALLY)? BLACK|TCUP|TRIBAL COLL|CREST|RESEARCH EXCELLENCE|RSCH EXCELL|CTRS OF RSCH EXCEL", training: true}
+  - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: all, names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|ENGED|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
+  - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: all, names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
   - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", title: "^CAREER\\b", names: "^CAREER\\b"}
-  - {id: nsf-hsi, agency: NSF, name: "Hispanic-Serving Institutions (HSI) Program", source: nsf, cfda: "47.076", names: "HSI-HISPANIC|HISPANIC SERVING"}
-  - {id: nsf-two-year, agency: NSF, name: "Innovations in Two-Year College STEM Education", source: nsf, cfda: "47.076", names: "TWO ?-?YEAR COLLEGE"}
-  - {id: nsf-includes, agency: NSF, name: "Eddie Bernice Johnson INCLUDES", source: nsf, cfda: "47.076", names: "INCLUDES"}
-  - {id: nsf-agep, agency: NSF, name: "Alliances for Graduate Education and the Professoriate (AGEP)", source: nsf, cfda: "47.076", names: "\\bAGEP\\b", training: true}
-  - {id: nsf-teacher-corps, agency: NSF, name: "National STEM Teacher Corps", source: nsf, cfda: "47.076", names: "STEM TEACHER CORPS"}
-  - {id: nsf-stemc, agency: NSF, name: "STEM + Computing (STEM+C) Partnerships", source: nsf, cfda: "47.076", names: "STEM ?\\+ ?C"}
-  - {id: nsf-exlent, agency: NSF, name: "Experiential Learning for Emerging and Novel Technologies (ExLENT)", source: nsf, cfda: "47.076", names: "EXLENT"}
-  - {id: nsf-ade, agency: NSF, name: "Accelerating Discovery in Education", source: nsf, cfda: "47.076", names: "ACCELERATING DISCOVERY IN ED"}
+  - {id: nsf-hsi, agency: NSF, name: "Hispanic-Serving Institutions (HSI) Program", source: nsf, cfda: all, names: "HSI-HISPANIC|HISPANIC SERVING"}
+  - {id: nsf-two-year, agency: NSF, name: "Innovations in Two-Year College STEM Education", source: nsf, cfda: all, names: "TWO ?-?YEAR COLLEGE"}
+  - {id: nsf-includes, agency: NSF, name: "Eddie Bernice Johnson INCLUDES", source: nsf, cfda: all, names: "INCLUDES"}
+  - {id: nsf-agep, agency: NSF, name: "Alliances for Graduate Education and the Professoriate (AGEP)", source: nsf, cfda: all, names: "\\bAGEP\\b", training: true}
+  - {id: nsf-teacher-corps, agency: NSF, name: "National STEM Teacher Corps", source: nsf, cfda: all, names: "STEM TEACHER CORPS"}
+  - {id: nsf-stemc, agency: NSF, name: "STEM + Computing (STEM+C) Partnerships", source: nsf, cfda: all, names: "STEM ?\\+ ?C"}
+  - {id: nsf-exlent, agency: NSF, name: "Experiential Learning for Emerging and Novel Technologies (ExLENT)", source: nsf, cfda: all, names: "EXLENT"}
+  - {id: nsf-ade, agency: NSF, name: "Accelerating Discovery in Education", source: nsf, cfda: all, names: "ACCELERATING DISCOVERY IN ED"}
+  - {id: nsf-reu, agency: NSF, name: "Research Experiences for Undergraduates (REU)", source: nsf, cfda: all, names: "\\bREU\\b|RSCH EXPER FOR UNDERGRAD|RESEARCH EXPERIENCES? FOR UNDERGRAD", training: true}
+  - {id: nsf-edu-other, agency: NSF, name: "Other NSF STEM education and training (Directorate for STEM Education)", source: nsf, cfda: "47.076", names: ".", catch_all: true, training: true}
+  - {id: nsf-other-directorates, agency: NSF, name: "Education and training in other NSF directorates", source: nsf, cfda: others, catch_all: true, names: "EDUC|TRAIN|TEACH|LEARNING SCI|CYBERLEARN|STUDENT|UNDERGRAD|GRADUATE|FELLOW|SCHOLAR|POSTDOC|PRFB|WORKFORCE|MENTOR|CURRIC|BROADEN|INCLUDES|DIVERSITY|OUTREACH|\\bNRT\\b|\\bLSAMP\\b"}
 
   - {id: nih-sepa, agency: NIH, name: "Science Education Partnership Award (SEPA)", source: nih, activity: [R25], opportunities: [PAR-27-077, PAR-23-137, PAR-20-153, PAR-17-339, PAR-14-228]}
   - {id: nih-r25, agency: NIH, name: "Other R25 research education awards", source: nih, activity: [R25], opportunities: [], training: true}

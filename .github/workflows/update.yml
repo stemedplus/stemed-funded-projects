@@ -1,7 +1,9 @@
 name: Update and publish
 
 # Every day: run the tests, fetch every program's awards from the NSF, NIH RePORTER and USAspending.gov
-# APIs, and publish the site to GitHub Pages. If an agency's API fails, that agency's awards from the
+# APIs, and publish the site to GitHub Pages. NSF: the current and previous fiscal year are re-read daily,
+# plus one older year in turn; every year is re-read when an NSF rule in config/programs.yml changes
+# (the first such build takes a few hours). If an agency's API fails, that agency's awards from the
 # published projects.json are kept. Pull requests only run the tests.
 # Turn on once: Settings -> Pages -> Source: GitHub Actions.
 
@@ -12,6 +14,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-read every year of NSF awards (takes a few hours)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,6 +46,10 @@ jobs:
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:      # one build at a time; a new one waits for the running one
+      group: build
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -61,8 +72,11 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -t . -v
       - name: Build the site
-        timeout-minutes: 90
-        run: python -m stemed_projects --out output --previous "${{ steps.pages.outputs.base_url }}"
+        timeout-minutes: 330
+        run: |
+          full=""
+          if [ "${{ inputs.full }}" = "true" ]; then full="--full"; fi
+          python -m stemed_projects --out output --previous "${{ steps.pages.outputs.base_url }}" $full
       - name: Write the sitemap for search engines
         run: |
           if [ -f "$RUNNER_TEMP/stemedplus-theme/sitemap.py" ]; then

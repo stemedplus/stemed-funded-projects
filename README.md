@@ -16,23 +16,24 @@ We do not scrape the web. Every award comes from an official public API offered 
 
 | Source | Agencies | How awards are selected |
 | --- | --- | --- |
-| [NSF Award Search API](https://resources.research.gov/common/webapi/awardapisearch-v1.htm) | NSF | Assistance listing 47.076 (STEM Education), plus 47.041 and 47.070 for engineering education and RET, one fiscal year at a time; each award goes to a program by its funding program name. |
+| [NSF Award Search API](https://resources.research.gov/common/webapi/awardapisearch-v1.htm) | NSF | Every NSF assistance listing, half a fiscal year at a time. Each award goes to the first program whose rule matches its funding program name. Everything from the Directorate for STEM Education (47.076) is kept; from the other directorates, education and training programs (REU, RET, fellowships, traineeships, IUSE and others run there). |
 | [NIH RePORTER API](https://api.reporter.nih.gov/) | NIH | R25 awards; SEPA by its notice numbers. One record per project, its latest year. |
 | [USAspending.gov API](https://api.usaspending.gov/) | NASA, NOAA, EPA, USDA NIFA, ED and IES | Grants by assistance listing number, narrowed by words in the description or, for IES, by the competition in the award number (R305A, R324A, ...). |
 
 The programs and their rules are in [`config/programs.yml`](config/programs.yml), one entry for each
-row of the STEMEd+ review sheet. Awards that started on or after the `since` date there are listed.
+row of the STEMEd+ review sheet. Awards that started on or after the `since` date there (2015) are listed. NSF awards list co-PIs as well as the PI.
 Department of Education awards are kept only when their title or summary names a STEM+ field.
 Disciplines and topics come from the shared STEMEd+ categories, matched against each award's title
 and summary.
 
 ## How it updates
 
-`.github/workflows/update.yml` runs every day: it runs the tests, fetches every program's awards,
+`.github/workflows/update.yml` runs every day: it runs the tests, fetches every program's awards
+(for NSF, the last two fiscal years plus one older year in turn; all years after an NSF rule changes),
 and publishes `output/` to GitHub Pages. If one agency's API fails, that agency's awards from the
 published `projects.json` are kept and a note appears under "For maintainers" at the bottom of the
-page. That box also lists NSF STEM Education program names that no program on the list claims, so
-new or renamed programs are easy to spot.
+page. That box also lists the NSF program names that landed only in a catch-all program, so
+programs that deserve their own filter are easy to spot.
 
 ## Run it yourself
 

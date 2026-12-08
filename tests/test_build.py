@@ -12,9 +12,9 @@ from stemed_projects import build, sources
 TODAY = dt.date(2026, 12, 7)
 
 
-def nsf_award(id, prog, title="Middle school mathematics learning", end="09/30/2028"):
+def nsf_award(id, prog, title="Middle school mathematics learning", end="09/30/2028", start="08/01/2024"):
     return {"id": id, "title": title, "awardeeName": "State University", "awardeeStateCode": "MI",
-            "piFirstName": "Ana", "piLastName": "Lee", "startDate": "08/01/2024", "expDate": end,
+            "piFirstName": "Ana", "piLastName": "Lee", "coPDPI": ["Bo Chen ~123456"], "startDate": start, "expDate": end,
             "estimatedTotalAmt": "450000", "abstractText": "<p>Teachers and students in   science classrooms.</p>",
             "fundProgramName": prog}
 
@@ -43,6 +43,11 @@ class Fake:
                           nsf_award("2400010", "ECR-EDU Core Research", title="CAREER: How students reason with data"),
                           nsf_award("2400011", "EngEd-Engineering Education"), nsf_award("2400012", "STEM + Computing (STEM+C) Part"),
                           nsf_award("2400013", "Alliances-Minority Participat.")]
+            if cfda == "47.074" and start.startswith("10/01/2023"):
+                awards = [nsf_award("2400020", "Postdoctoral Research Fellowships in Biology", title="Plant genetics"),
+                          nsf_award("2400021", "Genetic Mechanisms", title="Gene regulation")]
+            if cfda == "47.050" and start.startswith("10/01/2016"):
+                awards = [nsf_award("1700001", "IUSE", title="Field geology for undergraduates", start="11/01/2016", end="10/31/2019")]
             if cfda == "47.041" and start.startswith("10/01/2023"):
                 awards = [nsf_award("2400005", "IUSE/PFE: RED"), nsf_award("2400006", "Research Experiences for Teachers"),
                           nsf_award("2400007", "Fluid Dynamics")]
@@ -104,7 +109,10 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by["nsf-career-edu"], ["nsf:2400010"])
         self.assertEqual(sorted(by["nsf-engineering-ed"]), ["nsf:2400005", "nsf:2400011"])
         self.assertNotIn("nsf:2400007", sum(by.values(), []))          # not an education program
-        self.assertEqual(d["unmatched_nsf_programs"], {"Some Unlisted Program": 1})
+        self.assertEqual(by["nsf-edu-other"], ["nsf:2400004"])                       # rest of EDU
+        self.assertEqual(by["nsf-other-directorates"], ["nsf:2400020"])              # BIO fellowship, not BIO research
+        self.assertEqual(by["nsf-iuse"], ["nsf:1700001"])                            # IUSE run by Geosciences, 2016
+        self.assertEqual(d["unmatched_nsf_programs"], {"Some Unlisted Program": 1, "Postdoctoral Research Fellowships in Biology": 1})
         self.assertEqual(by["nih-sepa"], ["nih:R25GM000001"])
         self.assertEqual(by["nih-r25"], ["nih:R25DA000002"])           # SEPA's award is not repeated
         self.assertEqual(by["nasa-space-grant"], ["usa:80NSSC24M0001"])
@@ -112,7 +120,7 @@ class BuildTests(unittest.TestCase):
         noyce = next(i for i in d["items"] if i["id"] == "nsf:2400003")
         self.assertEqual(noyce["status"], "Ended")
         drk = next(i for i in d["items"] if i["id"] == "nsf:2400001")
-        self.assertEqual((drk["start"], drk["state"], drk["pis"], drk["amount"]), ("2024-08-01", "MI", ["Ana Lee"], 450000))
+        self.assertEqual((drk["start"], drk["state"], drk["pis"], drk["amount"]), ("2024-08-01", "MI", ["Ana Lee", "Bo Chen"], 450000))
         self.assertEqual(drk["summary"], "Teachers and students in science classrooms.")
         self.assertIn("Mathematics", drk["disciplines"])
         sg = next(i for i in d["items"] if i["id"] == "usa:80NSSC24M0001")
@@ -131,14 +139,23 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(len(d["items"]), len(first["items"]))
 
     def test_fiscal_year_windows(self):
-        w = sources.fiscal_years("2019-10-01", TODAY)
-        self.assertEqual(w[0], ("10/01/2019", "09/30/2020"))
-        self.assertEqual(w[-1], ("10/01/2026", "09/30/2027"))
+        w = sources.fiscal_years("2015-01-01", TODAY)
+        self.assertEqual(w[0], (2015, "01/01/2015", "09/30/2015"))
+        self.assertEqual(w[-1], (2027, "10/01/2026", "09/30/2027"))
+        self.assertEqual(sources.halves("10/01/2026", "09/30/2027"), [("10/01/2026", "03/31/2027"), ("04/01/2027", "09/30/2027")])
+
+    def test_later_builds_reread_only_recent_years(self):
+        out, first = self.run_build(Fake())
+        fake = Fake()
+        _, d = self.run_build(fake, previous=str(out / "projects.json"))
+        windows = {parse_qs(urlparse(u).query)["startDateStart"][0] for u in fake.calls if "api.nsf.gov" in u}
+        self.assertEqual(len(windows), 6)                             # two recent years and one older, in halves
+        self.assertEqual({i["id"] for i in d["items"]}, {i["id"] for i in first["items"]})   # older awards kept
+        self.assertIn("nsf:1700001", {i["id"] for i in d["items"]})
 
     def test_every_program_is_well_formed(self):
         progs = build.load_programs()["programs"]
-        self.assertEqual(len(progs), 44)
-        self.assertEqual(len({p["id"] for p in progs}), 44)
+        self.assertEqual(len({p["id"] for p in progs}), len(progs))
         for p in progs:
             self.assertIn(p["source"], ("nsf", "nih", "usaspending"), p["id"])
 
