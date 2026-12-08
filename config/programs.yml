@@ -29,7 +29,7 @@ programs:
   - {id: nsf-noyce, agency: NSF, name: "Robert Noyce Teacher Scholarship Program", source: nsf, cfda: "47.076", names: "NOYCE"}
   - {id: nsf-ate, agency: NSF, name: "Advanced Technological Education (ATE)", source: nsf, cfda: "47.076", names: "ADVANCED TECH|\\bATE\\b"}
   - {id: nsf-sstem, agency: NSF, name: "Scholarships in STEM (S-STEM)", source: nsf, cfda: "47.076", names: "S-STEM|SCHLR SCI TECH|SCHOLARSHIPS IN SCIENCE", training: true}
-  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|HBCU|HIST(ORICALLY)? BLACK|TCUP|TRIBAL COLL|CREST|RESEARCH EXCELLENCE|CTRS OF RSCH EXCEL", training: true}
+  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|ALLIANCES-MINORITY|HBCU|HIST(ORICALLY)? BLACK|TCUP|TRIBAL COLL|CREST|RESEARCH EXCELLENCE|RSCH EXCELL|CTRS OF RSCH EXCEL", training: true}
   - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041,47.076", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|ENGED|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
   - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: "47.041,47.070", names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
   - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", title: "^CAREER\\b", names: "^CAREER\\b"}
