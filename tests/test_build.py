@@ -38,7 +38,10 @@ class Fake:
             if cfda == "47.076" and start.startswith("10/01/2023"):
                 awards = [nsf_award("2400001", "Discovery Research K-12"), nsf_award("2400002", "ITEST"),
                           nsf_award("2400003", "Robert Noyce Teacher Scholarship", end="09/30/2025"),
-                          nsf_award("2400004", "Some Unlisted Program")]
+                          nsf_award("2400004", "Some Unlisted Program"),
+                          nsf_award("2400008", "Hist Black Colleges and Univ"), nsf_award("2400009", "Cyberlearn & Future Learn Tech"),
+                          nsf_award("2400010", "ECR-EDU Core Research", title="CAREER: How students reason with data"),
+                          nsf_award("2400011", "EngEd-Engineering Education")]
             if cfda == "47.041" and start.startswith("10/01/2023"):
                 awards = [nsf_award("2400005", "IUSE/PFE: RED"), nsf_award("2400006", "Research Experiences for Teachers"),
                           nsf_award("2400007", "Fluid Dynamics")]
@@ -93,8 +96,11 @@ class BuildTests(unittest.TestCase):
             by.setdefault(i["program_id"], []).append(i["id"])
         self.assertEqual(by["nsf-drk12"], ["nsf:2400001"])
         self.assertEqual(by["nsf-itest"], ["nsf:2400002"])
-        self.assertEqual(by["nsf-engineering-ed"], ["nsf:2400005"])
         self.assertEqual(by["nsf-ret"], ["nsf:2400006"])
+        self.assertEqual(by["nsf-broadening"], ["nsf:2400008"])
+        self.assertEqual(by["nsf-ritel"], ["nsf:2400009"])
+        self.assertEqual(by["nsf-career-edu"], ["nsf:2400010"])
+        self.assertEqual(sorted(by["nsf-engineering-ed"]), ["nsf:2400005", "nsf:2400011"])
         self.assertNotIn("nsf:2400007", sum(by.values(), []))          # not an education program
         self.assertEqual(d["unmatched_nsf_programs"], {"Some Unlisted Program": 1})
         self.assertEqual(by["nih-sepa"], ["nih:R25GM000001"])

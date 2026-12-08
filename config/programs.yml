@@ -9,6 +9,8 @@
 #   usaspending:  USAspending.gov award search. listings = assistance listing numbers; keywords =
 #                 optional words the award must contain; award_ids = optional regular expression the
 #                 award number must match (IES numbers carry their competition, as R305A...).
+#               title = optional regular expression matched against the award title, checked before
+#               any program's names (CAREER awards are marked by a title starting "CAREER:").
 # stem_only: keep an award only if its title or summary names a STEM+ field.
 # training:  awards are research training or student support, tagged so people can filter them.
 # Nothing here is scraped: all three are official public APIs offered for this use.
@@ -21,16 +23,16 @@ programs:
   - {id: nsf-aisl, agency: NSF, name: "Advancing Informal STEM Learning (AISL)", source: nsf, cfda: "47.076", names: "\\bAISL\\b|INFORMAL STEM|INFORMAL SCIENCE"}
   - {id: nsf-csforall, agency: NSF, name: "Computer Science for All (CSforAll)", source: nsf, cfda: "47.076", names: "CS ?FOR ?ALL|COMPUTER SCI(ENCE)? FOR ALL"}
   - {id: nsf-itest, agency: NSF, name: "Innovative Technology Experiences for Students and Teachers (ITEST)", source: nsf, cfda: "47.076", names: "\\bITEST\\b"}
-  - {id: nsf-ritel, agency: NSF, name: "Research on Innovative Technologies for Enhanced Learning (RITEL)", source: nsf, cfda: "47.076", names: "RITEL|ENHANCED LEARNING"}
+  - {id: nsf-ritel, agency: NSF, name: "Research on Innovative Technologies for Enhanced Learning (RITEL)", source: nsf, cfda: "47.076", names: "RITEL|ENHANCED LEARNING|CYBERLEARN"}
   - {id: nsf-iuse, agency: NSF, name: "Improving Undergraduate STEM Education (IUSE: EDU)", source: nsf, cfda: "47.076", names: "\\bIUSE\\b(?!.*PFE)"}
   - {id: nsf-ecr, agency: NSF, name: "EDU Core Research (ECR)", source: nsf, cfda: "47.076", names: "\\bECR\\b|CORE RESEARCH"}
   - {id: nsf-noyce, agency: NSF, name: "Robert Noyce Teacher Scholarship Program", source: nsf, cfda: "47.076", names: "NOYCE"}
   - {id: nsf-ate, agency: NSF, name: "Advanced Technological Education (ATE)", source: nsf, cfda: "47.076", names: "ADVANCED TECH|\\bATE\\b"}
   - {id: nsf-sstem, agency: NSF, name: "Scholarships in STEM (S-STEM)", source: nsf, cfda: "47.076", names: "S-STEM|SCHLR SCI TECH|SCHOLARSHIPS IN SCIENCE", training: true}
-  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|HBCU|TCUP|TRIBAL COLLEGE|CREST|CTRS OF RSCH EXCEL", training: true}
-  - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
+  - {id: nsf-broadening, agency: NSF, name: "Broadening participation (LSAMP, HBCU-UP, TCUP, CREST)", source: nsf, cfda: "47.076", names: "LSAMP|LOUIS STOKES|HBCU|HIST(ORICALLY)? BLACK|TCUP|TRIBAL COLL|CREST|RESEARCH EXCELLENCE|CTRS OF RSCH EXCEL", training: true}
+  - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041,47.076", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|ENGED|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
   - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: "47.041,47.070", names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
-  - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", names: "CAREER"}
+  - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", title: "^CAREER\\b", names: "^CAREER\\b"}
 
   - {id: nih-sepa, agency: NIH, name: "Science Education Partnership Award (SEPA)", source: nih, activity: [R25], opportunities: [PAR-27-077, PAR-23-137, PAR-20-153, PAR-17-339, PAR-14-228]}
   - {id: nih-r25, agency: NIH, name: "Other R25 research education awards", source: nih, activity: [R25], opportunities: [], training: true}

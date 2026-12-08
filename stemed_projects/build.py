@@ -52,9 +52,14 @@ def load_previous(previous: Optional[str]) -> dict:
         return {}
 
 
-def nsf_program_for(name: str, programs: List[dict], cfda: str) -> Optional[dict]:
-    for p in programs:
-        if cfda in str(p["cfda"]).split(",") and re.search(p["names"], name or "", re.I):
+def nsf_program_for(name: str, programs: List[dict], cfda: str, title: str = "") -> Optional[dict]:
+    """The program an NSF award belongs to: a title rule first (CAREER), then the first program-name match."""
+    mine = [p for p in programs if cfda in str(p["cfda"]).split(",")]
+    for p in mine:
+        if p.get("title") and re.search(p["title"], title or "", re.I):
+            return p
+    for p in mine:
+        if re.search(p["names"], name or "", re.I):
             return p
     return None
 
@@ -81,7 +86,7 @@ def fetch_all(config: dict, today: dt.date, opener=urlopen) -> Dict[str, object]
                 out[p["id"]] = exc
             continue
         for a in awards:
-            p = nsf_program_for(a["funder_program"], mine, cfda)
+            p = nsf_program_for(a["funder_program"], mine, cfda, a["title"])
             if p is None:
                 if cfda == "47.076":
                     unmatched[a["funder_program"] or "(none)"] = unmatched.get(a["funder_program"] or "(none)", 0) + 1
