@@ -62,6 +62,16 @@ def _summary(text: str) -> str:
     return cut + "…"
 
 
+def first_sentence(text: str, limit: int = 150) -> str:
+    """USAspending has no award titles, only descriptions: use the first sentence, cut at a word if long."""
+    text = re.sub(r"\s+", " ", text or "").strip()
+    m = re.match(r"(.+?[.!?;:])(\s|$)", text)
+    first = (m.group(1) if m else text).rstrip(".;:")
+    if len(first) <= limit:
+        return first
+    return first[:limit].rsplit(" ", 1)[0].rstrip(",;: ") + "…"
+
+
 def _amount(value) -> Optional[int]:
     try:
         return int(round(float(value)))
@@ -215,13 +225,16 @@ def usaspending_awards(listings: List[str], since: str, today: dt.date, keywords
         for a in data.get("results") or []:
             internal = a.get("generated_internal_id") or ""
             award_id = a.get("Award ID") or internal
+            text = a.get("Description") or ""
+            if text.isupper():
+                text = text.capitalize()
             out.append(record(
                 id=f"usa:{award_id}", agency=AGENCY_OF_LISTING.get(listings[0].split(".")[0], a.get("Awarding Agency", "")),
-                title=(a.get("Description") or award_id).capitalize() if (a.get("Description") or "").isupper() else (a.get("Description") or award_id),
+                title=first_sentence(text) or award_id,
                 url=f"https://www.usaspending.gov/award/{internal}" if internal else "https://www.usaspending.gov/",
                 institution=a.get("Recipient Name", ""), state=a.get("Place of Performance State Code") or "",
                 start=a.get("Start Date"), end=a.get("End Date"), amount=a.get("Award Amount"),
-                funder_program=award_id))
+                summary=text, funder_program=award_id))
         if not (data.get("page_metadata") or {}).get("hasNext"):
             break
         page += 1

@@ -169,7 +169,7 @@ def fetch_all(config: dict, today: dt.date, opener=urlopen, prev: Optional[dict]
             continue
         keep = []
         for a in got:
-            if p.get("match") and not re.search(p["match"], a["title"], re.I):
+            if p.get("match") and not re.search(p["match"], f"{a['title']} {a['summary']}", re.I):
                 continue
             if p.get("award_ids") and not re.match(rf"(?:{p['award_ids']})", a["funder_program"], re.I):
                 continue

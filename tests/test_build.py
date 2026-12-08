@@ -71,7 +71,7 @@ class Fake:
             f = json.loads(req.data)["filters"]
             rows = []
             if f["program_numbers"] == ["43.008"]:
-                rows = [{"Award ID": "80NSSC24M0001", "Description": "SPACE GRANT CONSORTIUM FOR MICHIGAN", "Recipient Name": "U of M",
+                rows = [{"Award ID": "80NSSC24M0001", "Description": "SPACE GRANT CONSORTIUM FOR MICHIGAN. THE CONSORTIUM FUNDS FELLOWSHIPS AND TEACHER WORKSHOPS ACROSS THE STATE.", "Recipient Name": "U of M",
                          "Start Date": "2024-03-01", "End Date": "2029-02-28", "Award Amount": 3000000,
                          "Place of Performance State Code": "MI", "generated_internal_id": "ASST_NON_80NSSC24M0001_8000"}]
             if f["program_numbers"] == ["84.305"]:
@@ -125,6 +125,10 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Mathematics", drk["disciplines"])
         sg = next(i for i in d["items"] if i["id"] == "usa:80NSSC24M0001")
         self.assertEqual(sg["title"], "Space grant consortium for michigan")
+        self.assertTrue(sg["summary"].endswith("across the state."))
+        long = sources.first_sentence("Bay watershed education and training (B-WET) for students in " + "the Gulf region " * 12 + ". More.")
+        self.assertTrue(long.endswith("Gulf…") and len(long) <= 151)
+        self.assertEqual(sources.first_sentence("Watershed education for youth. Students will plant trees."), "Watershed education for youth")
         self.assertTrue(sg["url"].startswith("https://www.usaspending.gov/award/ASST_NON_"))
         page = (out / "index.html").read_text()
         self.assertIn("Middle school mathematics learning", page)
