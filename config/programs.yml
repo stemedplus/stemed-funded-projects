@@ -1,5 +1,5 @@
-# The programs whose awards STEMEd+ Funded Projects lists, as chosen in the review sheet
-# "STEMEd+ Grants Board: programs to include". One entry per row of that sheet.
+# The programs whose awards STEMEd+ Funded Projects lists: the 36 rows of the review sheet
+# "STEMEd+ Grants Board: programs to include", plus 8 NSF programs added after the first build.
 #
 # Each program says where its awards come from:
 #   nsf:          NSF Award Search API. cfda = the assistance listing to fetch; names = a regular
@@ -33,6 +33,14 @@ programs:
   - {id: nsf-engineering-ed, agency: NSF, name: "Engineering education (IUSE/PFE: RED, Research in the Formation of Engineers)", source: nsf, cfda: "47.041,47.076", names: "PFE|FORMATION OF ENG|ENGINEERING EDUCATION|ENGED|REVOLUTIONIZING ENGINEERING|\\bRIEF\\b"}
   - {id: nsf-ret, agency: NSF, name: "Research Experiences for Teachers (RET)", source: nsf, cfda: "47.041,47.070", names: "\\bRET\\b|EXPERIENCES? FOR TEACHERS"}
   - {id: nsf-career-edu, agency: NSF, name: "CAREER awards in STEM education", source: nsf, cfda: "47.076", title: "^CAREER\\b", names: "^CAREER\\b"}
+  - {id: nsf-hsi, agency: NSF, name: "Hispanic-Serving Institutions (HSI) Program", source: nsf, cfda: "47.076", names: "HSI-HISPANIC|HISPANIC SERVING"}
+  - {id: nsf-two-year, agency: NSF, name: "Innovations in Two-Year College STEM Education", source: nsf, cfda: "47.076", names: "TWO ?-?YEAR COLLEGE"}
+  - {id: nsf-includes, agency: NSF, name: "Eddie Bernice Johnson INCLUDES", source: nsf, cfda: "47.076", names: "INCLUDES"}
+  - {id: nsf-agep, agency: NSF, name: "Alliances for Graduate Education and the Professoriate (AGEP)", source: nsf, cfda: "47.076", names: "\\bAGEP\\b", training: true}
+  - {id: nsf-teacher-corps, agency: NSF, name: "National STEM Teacher Corps", source: nsf, cfda: "47.076", names: "STEM TEACHER CORPS"}
+  - {id: nsf-stemc, agency: NSF, name: "STEM + Computing (STEM+C) Partnerships", source: nsf, cfda: "47.076", names: "STEM ?\\+ ?C"}
+  - {id: nsf-exlent, agency: NSF, name: "Experiential Learning for Emerging and Novel Technologies (ExLENT)", source: nsf, cfda: "47.076", names: "EXLENT"}
+  - {id: nsf-ade, agency: NSF, name: "Accelerating Discovery in Education", source: nsf, cfda: "47.076", names: "ACCELERATING DISCOVERY IN ED"}
 
   - {id: nih-sepa, agency: NIH, name: "Science Education Partnership Award (SEPA)", source: nih, activity: [R25], opportunities: [PAR-27-077, PAR-23-137, PAR-20-153, PAR-17-339, PAR-14-228]}
   - {id: nih-r25, agency: NIH, name: "Other R25 research education awards", source: nih, activity: [R25], opportunities: [], training: true}

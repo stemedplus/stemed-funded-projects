@@ -41,7 +41,8 @@ class Fake:
                           nsf_award("2400004", "Some Unlisted Program"),
                           nsf_award("2400008", "Hist Black Colleges and Univ"), nsf_award("2400009", "Cyberlearn & Future Learn Tech"),
                           nsf_award("2400010", "ECR-EDU Core Research", title="CAREER: How students reason with data"),
-                          nsf_award("2400011", "EngEd-Engineering Education")]
+                          nsf_award("2400011", "EngEd-Engineering Education"), nsf_award("2400012", "STEM + Computing (STEM+C) Part"),
+                          nsf_award("2400013", "Alliances-Minority Participat.")]
             if cfda == "47.041" and start.startswith("10/01/2023"):
                 awards = [nsf_award("2400005", "IUSE/PFE: RED"), nsf_award("2400006", "Research Experiences for Teachers"),
                           nsf_award("2400007", "Fluid Dynamics")]
@@ -97,7 +98,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by["nsf-drk12"], ["nsf:2400001"])
         self.assertEqual(by["nsf-itest"], ["nsf:2400002"])
         self.assertEqual(by["nsf-ret"], ["nsf:2400006"])
-        self.assertEqual(by["nsf-broadening"], ["nsf:2400008"])
+        self.assertEqual(sorted(by["nsf-broadening"]), ["nsf:2400008", "nsf:2400013"])
+        self.assertEqual(by["nsf-stemc"], ["nsf:2400012"])
         self.assertEqual(by["nsf-ritel"], ["nsf:2400009"])
         self.assertEqual(by["nsf-career-edu"], ["nsf:2400010"])
         self.assertEqual(sorted(by["nsf-engineering-ed"]), ["nsf:2400005", "nsf:2400011"])
@@ -135,8 +137,8 @@ class BuildTests(unittest.TestCase):
 
     def test_every_program_is_well_formed(self):
         progs = build.load_programs()["programs"]
-        self.assertEqual(len(progs), 36)
-        self.assertEqual(len({p["id"] for p in progs}), 36)
+        self.assertEqual(len(progs), 44)
+        self.assertEqual(len({p["id"] for p in progs}), 44)
         for p in progs:
             self.assertIn(p["source"], ("nsf", "nih", "usaspending"), p["id"])
 
