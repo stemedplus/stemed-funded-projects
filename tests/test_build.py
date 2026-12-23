@@ -27,11 +27,11 @@ class Fake:
 
     def __call__(self, req, timeout=None):
         url = req.full_url
-        host = urlparse(url).netloc
+        host = urlparse(url).hostname
         self.calls.append(url)
         if host in self.fail:
             raise OSError("down")
-        if "api.nsf.gov" in host:
+        if host == "api.nsf.gov":  # exact host names, not "contains" (CodeQL: incomplete URL substring sanitization)
             q = parse_qs(urlparse(url).query)
             cfda, start = q["cfdaNumber"][0], q["startDateStart"][0]
             awards = []
@@ -52,7 +52,7 @@ class Fake:
                 awards = [nsf_award("2400005", "IUSE/PFE: RED"), nsf_award("2400006", "Research Experiences for Teachers"),
                           nsf_award("2400007", "Fluid Dynamics")]
             body = {"response": {"award": awards}}
-        elif "reporter.nih.gov" in host:
+        elif host == "api.reporter.nih.gov":
             crit = json.loads(req.data)["criteria"]
             results = []
             if crit["fiscal_years"] == [2025]:
@@ -67,7 +67,7 @@ class Fake:
                     results.append(dict(results[0], appl_id=2, core_project_num="R25DA000002", project_title="Addiction research training",
                                         opportunity_number="PAR-24-001"))
             body = {"results": results, "meta": {"total": len(results)}}
-        elif "usaspending.gov" in host:
+        elif host == "api.usaspending.gov":
             f = json.loads(req.data)["filters"]
             rows = []
             if f["program_numbers"] == ["43.008"]:
@@ -152,7 +152,7 @@ class BuildTests(unittest.TestCase):
         out, first = self.run_build(Fake())
         fake = Fake()
         _, d = self.run_build(fake, previous=str(out / "projects.json"))
-        windows = {parse_qs(urlparse(u).query)["startDateStart"][0] for u in fake.calls if "api.nsf.gov" in u}
+        windows = {parse_qs(urlparse(u).query)["startDateStart"][0] for u in fake.calls if urlparse(u).hostname == "api.nsf.gov"}
         self.assertEqual(len(windows), 6)                             # two recent years and one older, in halves
         self.assertEqual({i["id"] for i in d["items"]}, {i["id"] for i in first["items"]})   # older awards kept
         self.assertIn("nsf:1700001", {i["id"] for i in d["items"]})
